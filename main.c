@@ -10,6 +10,7 @@
 
 const char *scramble[20]; // Changed to const char* to match function expectation
 int scramble_size = 20;
+int current_face;
 
 float solves[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 float ao5, ao12;
@@ -17,21 +18,31 @@ char input[10];
 int solve_index = 0;
 int time_elapsed = 0; 
 
+int last_face = -1;
+
 void generateScramble(const char* moves[], int size) {
     for (int i = 0; i < size; i++) {
-        int r = rand() % 12;
+        int r;
+        
+        while (current_face == last_face){
+            r = rand() % 12;
+            current_face = r / 2;
+        } 
+        
+        last_face = current_face;
+
         switch (r) {
-            case 0:  moves[i] = "R"; break;
+            case 0:  moves[i] = "R";  break;
             case 1:  moves[i] = "R'"; break;
-            case 2:  moves[i] = "U"; break;
+            case 2:  moves[i] = "U";  break;
             case 3:  moves[i] = "U'"; break;
-            case 4:  moves[i] = "L"; break;
+            case 4:  moves[i] = "L";  break;
             case 5:  moves[i] = "L'"; break;
-            case 6:  moves[i] = "D"; break;
+            case 6:  moves[i] = "D";  break;
             case 7:  moves[i] = "D'"; break;
-            case 8:  moves[i] = "F"; break;
+            case 8:  moves[i] = "F";  break;
             case 9:  moves[i] = "F'"; break;
-            case 10: moves[i] = "B"; break;
+            case 10: moves[i] = "B";  break;
             case 11: moves[i] = "B'"; break;
         }
     }
@@ -116,7 +127,6 @@ int main(int argc, char *argv[]) {
             input[strcspn(input, "\n")] = 0;
 
             if (strcmp(input, "exit") == 0) {
-                printf("Exiting TermiTimer. Goodbye!\n");
                 break; 
             }
 
@@ -172,6 +182,13 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    printf("All 12 solves completed! Great session.\n");
+    if(solves[12] != 0){
+    	printf("All 12 solves completed.\n");
+    }
+
+    else{
+    	printf("Exiting...");
+    }
+    
     return 0;
 }
